@@ -1,0 +1,218 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Pokémon</title>
+
+  <link rel="stylesheet" href="css/pokemon.css">
+  <link rel="stylesheet" href="css/pokemon-view.css">
+
+  <script src="js/utils.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/pokemon-view.js"></script>
+</head>
+
+<body>
+
+<header>
+  <img src="assets/logo.png" class="logo">
+
+  <div class="title-container">
+    <h1>Instituto Serperior</h1>
+    <h2>Registro Pokémon</h2>
+  </div>
+</header>
+
+<div class="dex-search">
+  <input
+    type="number"
+    id="dexNumberInput"
+    min="1"
+    placeholder="Nº Dex"
+  />
+
+  <input 
+    type="text" 
+    id="dexSearchInput" 
+    placeholder="Nome do Pokémon"
+  />
+
+  <button id="dexSearchBtn">Buscar</button>
+</div>
+
+
+<main class="pokemon-view">
+
+  <!-- BOTÃO ANTERIOR -->
+  <button class="nav-btn left" data-nav="prev">◀</button>
+
+<div class="form-buttons" id="form-buttons"></div>
+
+<div class="left-column">
+  <section class="image-panel">
+    <div class="dex-title">
+      <span id="dex"></span>
+      <span id="name"></span>
+    </div>
+
+    <img id="official-art">
+
+<div class="type-box">
+    <div class="types" id="types"></div>
+
+<div class="type-dual-row">
+
+  <div class="type-panel weak" id="weak-panel">
+    <h3>Fraquezas</h3>
+    <div class="types" id="weaknesses"></div>
+  </div>
+
+  <div class="type-panel resist" id="resist-panel">
+    <h3>Resistências</h3>
+    <div class="types" id="resistances"></div>
+  </div>
+
+<div class="type-panel immune">
+  <h3>Imunidades</h3>
+  <div class="types" id="immunities"></div>
+</div>
+
+  </section>
+</div>
+
+  <section class="info-panel">
+
+    <div class="block">
+      <h3>Habilidades</h3>
+      <div id="abilities"></div>
+    </div>
+
+    <div class="block">
+      <h3>Proporções</h3>
+      <p id="size"></p>
+    </div>
+
+    <div class="block">
+      <h3>Acasalamento</h3>
+      <p id="gender"></p>
+      <p id="egg-group"></p>
+    </div>
+<div class="block">
+  <h3>Entrada da Pokédex</h3>
+  <p id="dex-entry"></p>
+</div>
+
+    <div class="block">
+<section class="habitats-panel">
+  <h3>Habitat</h3>
+  <ul id="habitat-list"></ul>
+    </div>
+
+<div class="block" id="movement-block">
+  <h3>Deslocamentos</h3>
+  <ul class="movement-list" id="movements"></ul>
+</div>
+
+    <button class="cry-btn">Ouvir choro</button>
+  </section>
+
+
+<section class="battle-section">
+
+  <!-- ESQUERDA: STATUS -->
+  <section class="info-panel stats-panel">
+   <div class="tab-buttons">
+<button class="tab-btn active" data-tab="stats">Status</button>
+<button class="tab-btn" data-tab="contest">Concurso</button>
+  </div>
+
+  <div id="stats-tab" class="tab-content active">
+    <div class="stats-container">
+      <div class="radar-column">
+        <canvas id="statsRadar" width="220" height="220"></canvas>
+        <ul class="stats-list">
+          <li>Saúde: <strong id="stat-hp"></strong></li>
+          <li>Ataque: <strong id="stat-atk"></strong></li>
+          <li>Defesa: <strong id="stat-def"></strong></li>
+          <li>Ataque Esp.: <strong id="stat-spatk"></strong></li>
+          <li>Defesa Esp.: <strong id="stat-spdef"></strong></li>
+          <li>Velocidade: <strong id="stat-spd"></strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="contest-tab" class="tab-content">
+    <div class="radar-column">
+      <canvas id="contestRadar" width="220" height="220"></canvas>
+      <ul class="stats-list">
+        <li>Beleza: <strong id="contest-beauty"></strong></li>
+        <li>Fofura: <strong id="contest-cute"></strong></li>
+        <li>Estilo: <strong id="contest-style"></strong></li>
+        <li>Inteligência: <strong id="contest-smart"></strong></li>
+        <li>Vigor: <strong id="contest-tough"></strong></li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+  <!-- DIREITA: GOLPES -->
+  <section class="info-panel move-tabs">
+      <div class="tab-buttons move-tab-buttons">
+      <button class="tab-btn active" data-movetab="level">Golpes (Level)</button>
+      <button class="tab-btn" data-movetab="other">TM / Tutor / Egg</button>
+    </div>
+
+    <div id="level-tab" class="tab-content active">
+      <table class="move-table">
+        <thead>
+          <tr>
+            <th>Nível</th>
+            <th>Golpe</th>
+            <th>Tipo</th>
+            <th>Categ.</th>
+            <th>Dano</th>
+            <th>Acerto</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody id="level-moves"></tbody>
+      </table>
+    </div>
+
+    <div id="other-tab" class="tab-content">
+      <table class="move-table">
+        <thead>
+          <tr>
+            <th>Método</th>
+            <th>Golpe</th>
+            <th>Tipo</th>
+            <th>Categ.</th>
+            <th>Dano</th>
+            <th>Acerto</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody id="other-moves"></tbody>
+      </table>
+    </div>
+  </section>
+
+</section>
+
+  <!-- BOTÃO PRÓXIMO -->
+  <button class="nav-btn right" data-nav="next">▶</button>
+
+</main>
+
+</body>
+</html>
+

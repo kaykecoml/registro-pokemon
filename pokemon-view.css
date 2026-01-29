@@ -1,0 +1,462 @@
+
+
+.pokemon-image img {
+  width: 260px;
+  image-rendering: pixelated;
+}
+
+.pokemon-view {
+  display: grid;
+  grid-template-columns: 60px 420px 1fr 60px;
+  gap: 24px;
+  padding: 30px;
+  align-items: flex-start;
+}
+
+.info-panel {
+  background: #0b1611;
+  border: 2px solid #2f6b44;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.info-panel .types {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.info-panel .types img {
+  width: 36px;
+}
+
+.block {
+  margin-top: 14px;
+}
+
+.block h3 {
+  font-family: Pixel;
+  font-size: 14px;
+  color: #7bdc65;
+  margin-bottom: 4px;
+}
+
+.cry-btn {
+  margin-top: 16px;
+  width: 100%;
+  background: #2f6b44;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: Pixel;
+  cursor: pointer;
+}
+
+.image-panel {
+  text-align: center;
+}
+
+.dex-title {
+  font-family: Pixel;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.image-panel img {
+  width: 320px;
+}
+
+.type-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.type-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.type {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.types img {
+  width: 44px;
+  height: 44px;
+}
+
+#weaknesses img,
+#resistances img,
+#immunities img {
+  width: 40px;
+  height: 40px;
+}
+
+/* efeitos especiais */
+.x4-weak {
+  border: 2px solid #ff2a2a;
+  box-shadow: 0 0 8px #ff2a2a;
+}
+
+.x4-resist {
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+}
+
+.dex {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 14px;
+  opacity: 0.75;
+  z-index: 5;
+}
+
+.dex-search {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+#dexNumberInput {
+  width: 90px;
+  text-align: center;
+}
+
+.dex-search input {
+  background: #08120d;
+  border: 2px solid #2f6b44;
+  color: #7bdc65;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-family: Pixel;
+  outline: none;
+  width: 260px;
+}
+
+.dex-search input::placeholder {
+  color: #4fae78;
+}
+
+.dex-search button {
+  background: #2f6b44;
+  border: 2px solid #4fae78;
+  color: #eaffea;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: Pixel;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dex-search button:hover {
+  background: #4fae78;
+  color: #08120d;
+}
+
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #7bdc65;
+  cursor: pointer;
+}
+/* container que segura fraqueza + resistência */
+.type-dual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* bloco base */
+.type-panel {
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* títulos */
+.type-panel h3 {
+  font-family: Pixel;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+/* FRAQUEZAS */
+.type-panel.weak {
+  border: 2px solid #ff2a2a;
+  box-shadow: 0 0 8px rgba(255, 42, 42, 0.3);
+}
+
+/* RESISTÊNCIAS */
+.type-panel.resist {
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+/* IMUNIDADES */
+.type-panel.immune {
+  border: 2px solid #8a8a8a;
+  box-shadow: 0 0 6px rgba(138, 138, 138, 0.3);
+  align-self: center;
+  width: fit-content;
+}
+
+/* ícones organizados */
+.type-panel .types {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* tamanho final dos ícones */
+.type-panel img {
+  width: 38px;
+  height: 38px;
+}
+
+.movement-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.movement-list li {
+  background: #08120d;
+  border: 1px solid #2f6b44;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: Pixel;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.movement-list span {
+  opacity: 0.85;
+}
+.stats-panel {
+  border: 2px solid #2f6b44;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.radar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.radar-column canvas {
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+
+.stats-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: Pixel;
+  font-size: 13px;
+}
+
+.stats-list li {
+  margin-bottom: 6px;
+}
+.stats-container {
+  overflow: visible;
+}
+
+.stats-container canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+.stats-panel {
+  border: 2px solid #2f6b44;
+  border-radius: 14px;
+  padding: 14px;
+ width: 100%;
+  max-width: 420px; /* igual à coluna da imagem */
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.radar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CAIXA FIXA DO RADAR */
+.radar-column canvas {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 10px auto;
+}
+
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #2f6b44;
+}
+
+.tab-btn {
+  background: #08120d;
+  border: 2px solid #2f6b44;
+  color: #7bdc65;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-family: Pixel;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #2f6b44;
+  color: #08120d;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.stats-tabs {
+  background: #0b1611;
+  border: 2px solid #2f6b44;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.stats-tabs canvas {
+  width: 220px !important;
+  height: 220px !important;
+  display: block;
+  margin: 0 auto;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.habitats-panel {
+  margin-top: 16px;
+}
+
+#habitat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+
+.habitat-item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.move-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Pixel;
+  font-size: 12px;
+}
+
+.move-table th {
+  border-bottom: 2px solid #2f6b44;
+  padding: 6px;
+  color: #7bdc65;
+}
+
+.move-table td {
+  padding: 6px;
+  text-align: center;
+  border-bottom: 1px solid #163826;
+}
+
+.move-table img {
+  width: 26px;
+  height: 26px;
+}
+
+.move-table .status-icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+.battle-section {
+  grid-column: 2 / 4; /* ocupa imagem + direita */
+  display: grid;
+  grid-template-columns: 269px 1fr;
+  gap: 40px;
+  margin-top: 24px;
+  align-items: flex-start;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: absolute;
+  left: -56px;
+  top: 80px;
+}
+
+.form-btn {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.form-btn:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+}
